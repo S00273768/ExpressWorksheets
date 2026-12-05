@@ -33,6 +33,11 @@ export const createCarZSchema = z.object ({
 })
 
 export const updateCarZSchema = z.object({
+     params: z.object({
+        id: z
+        .string()
+        .regex(/^[0-9a-fA-F]{24}$/, 'Invalid ObjectId')
+    }),
     body: z.object({
         make: z.string().min(1),
         model: z.string().min(1),
