@@ -15,6 +15,7 @@ import cors from "cors";
 import { errorHandler } from "./middleware/errors.middleware";
 
 import authRoutes from './routes/auth';
+import cookieParser from "cookie-parser";
 
 
 //const PORT = env.port;
@@ -33,8 +34,14 @@ export const app: Application = express();
 //app.use((_req, __res, next) => setTimeout(next,2000));//from Worksheet3 Angular
 
 
-app.use(cors()); //from Worksheet1 Angular
 app.use(express.json());
+
+app.use(cors( {origin: env.clientOrigin,
+    credentials:true
+})); //from Worksheet1 Angular
+
+app.use(cookieParser());
+
 //app.use('/api/v1/cars', carRoutes);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
