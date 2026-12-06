@@ -4,6 +4,14 @@
 @endpointMe = http://localhost:3000/api/v1/auth/me
 @endpointCar = http://localhost:3000/api/v1/cars
 
+@endpointRefresh = http://localhost:3000/api/v1/auth/refresh
+@endpointLogout = http://localhost:3000/api/v1/auth/logout
+
+
+@accessToken = {{login.response.body.token}}
+@cookieValue = {{login.response.headers.Set-Cookie}}
+
+
 ###
 POST {{endpointRegister}} HTTP/1.1
 content-type: application/json
@@ -26,9 +34,12 @@ content-type: application/json
 }
 
 ###
-@accessToken = {{login.response.body.token}}
+# @name logout
+POST {{endpointLogout}} HTTP/1.1
+Cookie: {{cookieValue}}
 
 
+###
 GET {{endpointMe}} HTTP/1.1
 content-type: application/json
 Authorization: Bearer {{accessToken}}
@@ -37,3 +48,11 @@ Authorization: Bearer {{accessToken}}
 DELETE {{endpointCar}}/6b01965aecafbe55bf5e46f HTTP/1.1
 content-type: application/json
 Authorization: Bearer {{accessToken}}
+
+###
+POST {{endpointRefresh}} HTTP/1.1
+Cookie: {{cookieValue}}
+
+/*
+token is not changed after logout – how to set it up
+*/
