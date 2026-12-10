@@ -14,4 +14,6 @@ router.get('/me', authenticateJWT, authController.me);
 router.post('/refresh', authController.refresh);
 router.post('/logout', authController.logout);
 
+router.post('/auth/logout-all', authenticateJWT, authController.logoutAll)
+
 export default router;

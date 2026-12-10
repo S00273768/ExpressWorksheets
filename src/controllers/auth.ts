@@ -3,7 +3,7 @@ import { AuthService } from "../services/auth";
 
 import { CookieOptions } from "express";
 import { UnauthorizedError } from "../apperrors/apperrors";
-import { access } from "fs";
+import { RefreshTokenModel } from "../models/refreshToken";
 
 const authService = new AuthService();
 
@@ -159,6 +159,22 @@ export class AuthController{
 
         res.clearCookie(REFRESH_COOKIE, clearCookieOptions);
         res.sendStatus(204);
+    };
+
+/**
+ * @openapi
+ * /auth/logout-all:
+ *   post:
+ *     summary: Log out and revoke the refresh token for all devices
+ *     tags: 
+ *       - Auth
+ *     responses:
+ *      204:
+ *        description: Logged out (also succeeds if already logged out)
+ */
+
+    logoutAll = async (req: Request, res: Response): Promise<void> => {
+       RefreshTokenModel.deleteMany({ userId: req.user!.sub })
     };
 
 }
